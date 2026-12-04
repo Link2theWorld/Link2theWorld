@@ -10,3 +10,9 @@
 | --- | --- |
 | [Mintaria Pantheon](https://github.com/Link2theWorld/mintaria-pantheon) | 11 款人声 VST3，AGPL-3.0 · Eleven vocal VST3 plug-ins · [官网](https://vst.mintryu.com/) |
 | [minoise](https://github.com/Link2theWorld/minoise) | 实时人声降噪 VST3 · Real-time voice denoiser VST3 · [官网](https://minoise.mintryu.com/) |
+
+### 联系 · Contact
+
+邮箱 · Email: [i@fand.dev](mailto:i@fand.dev)
+
+各项目的问题和建议欢迎在对应仓库提 Issue 或 Pull Request · Issues and pull requests are welcome in each repo.
