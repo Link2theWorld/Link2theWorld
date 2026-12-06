@@ -12,7 +12,7 @@
 | [minoise](https://github.com/Link2theWorld/minoise) | 实时人声降噪 VST3 · Real-time voice denoiser VST3 · [官网](https://minoise.mintryu.com/) |
 
 ### 联系 · Contact
-
+Blog：Kyuu.me
 邮箱 · Email: [i@fand.dev](mailto:i@fand.dev)
 
 各项目的问题和建议欢迎在对应仓库提 Issue 或 Pull Request · Issues and pull requests are welcome in each repo.
