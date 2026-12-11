@@ -1,12 +1,12 @@
 <sub>网络　NETWORK</sub>
 
-**[KYUU](https://github.com/Link2theWorld/kyuu)**<sup>[↗](https://link2theworld.github.io/kyuu/)</sup>  
-自托管蓝队安全与取证框架　<sub>Self-hosted blue team & DFIR framework</sub>
+**[KYUU](https://github.com/Link2theWorld/kyuu)**<sup>[↗](https://link2theworld.github.io/kyuu/)</sup>　<sub>*They also serve who only stand and wait.*</sub>  
+自托管 CTEM 平台　<sub>Self-hosted continuous threat exposure management</sub>
 
-**[Mintyx](https://github.com/Link2theWorld/mintyx)**<sup>[↗](https://link2theworld.github.io/mintyx/)</sup>  
+**[Mintyx](https://github.com/Link2theWorld/mintyx)**<sup>[↗](https://link2theworld.github.io/mintyx/)</sup>　<sub>*A quiet roof in the cloud, without ever speaking to a terminal.*</sub>  
 VPS 运维面板　<sub>Self-hosted Xray & NaiveProxy panel, one-click deploy</sub>
 
-**[Myntra](https://github.com/Link2theWorld/Myntra)**<sup>[↗](https://link2theworld.github.io/Myntra/)</sup>  
+**[Myntra](https://github.com/Link2theWorld/Myntra)**<sup>[↗](https://link2theworld.github.io/Myntra/)</sup>　<sub>*Every packet through the veil, or none at all.*</sub>  
 防 IP 泄露的 NaiveProxy 客户端　<sub>Leak-proof NaiveProxy client for Windows & macOS</sub>
 
 <br>
