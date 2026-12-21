@@ -63,6 +63,17 @@ SECTIONS = [
              url="https://melorb.mintryu.com/", site=None,
              zh="音频路由、混音与效果工作站", en="Audio routing, mixing and effects for Windows & macOS"),
     ]),
+    ("vision", "Vision", "影像", [
+        dict(key="minteus", name="Minteus", repo="Minteus", kicker="Face swap", rubric=None,
+             url="https://github.com/Link2theWorld/Minteus", site="https://bl.mintryu.com/",
+             zh="实时 AI 换脸软件", en="Real-time AI face swap for Windows, with a virtual camera",
+             # made by scripts/compare.py from the before/after demo on the site
+             figure=dict(src="assets/minteus-compare.webp",
+                         alt="Minteus demo: a divider sweeps across one clip, the camera feed on its left "
+                             "and the face-swapped feed on its right, labelled AI-generated",
+                         zh="演示人物来自 Pexels 素材，换上的人物形象由 AI 生成",
+                         en="Demo footage from Pexels; the face swapped in is AI-generated")),
+    ]),
 ]
 PROJECTS = [p for _, _, _, items in SECTIONS for p in items]
 
@@ -185,18 +196,18 @@ def masthead(t):
     b = [rect(0, 0, bw, bh, t["red"]),
          SERIF_LOGO.text(name, size, bw / 2, 77, t["box"], anchor="middle")]
     x = bw + 30
-    headline, hsize = "Software for the network, and for sound", 31
+    headline, hsize = "Software for the network, sound and vision", 31
     assert x + SERIF_HEAD.width(headline, hsize) <= WIDE, "masthead headline too wide"
-    b += [SANS_SEMI.text("NETWORK  ·  SOUND", 12.5, x, 22, t["redtext"], track=1.6),
+    b += [SANS_SEMI.text("NETWORK  ·  SOUND  ·  VISION", 12.5, x, 22, t["redtext"], track=1.6),
           SERIF_HEAD.text(headline, hsize, x, 68, t["ink"]),
-          CJK.text("为网络与声音而写的软件", 18, x, 104, t["ink2"])]
+          CJK.text("为网络、声音与影像而写的软件", 18, x, 104, t["ink2"])]
     y = 146
     b += [rect(0, y, WIDE, 3, t["ink"]), rect(0, y + 6, WIDE, 1, t["ink"])]
     for text, x, anchor in (("LINK2THEWORLD", 0, "start"), ("EST. 2021", WIDE / 2, "middle"),
                             ("KYUU.ME  ·  FAND.DEV", WIDE, "end")):
         b.append(SANS_MED.text(text, 11.5, x, y + 27, t["ink2"], track=1.4, anchor=anchor))
     b.append(rect(0, y + 38, WIDE, 1, t["hair"]))
-    return svg(WIDE, y + 39, "Mint — Software for the network, and for sound", b)
+    return svg(WIDE, y + 39, f"Mint — {headline}", b)
 
 
 def section(t, en, zh):
@@ -338,6 +349,10 @@ def readme(alts):
             link = f'　·　<a href="{p["site"]}">Site ↗</a>' if p["site"] else ""
             out += [f'<a href="{p["url"]}">{pic(p["key"], alts[p["key"]])}</a>', "",
                     f'{p["zh"]}　<sub>{html.escape(p["en"])}{link}</sub>', ""]
+            if f := p.get("figure"):
+                out += [f'<a href="{p["site"] or p["url"]}"><img src="{f["src"]}" width="{WIDE}" '
+                        f'alt="{html.escape(f["alt"])}"></a>', "",
+                        f'<sub>{f["zh"]}　·　{html.escape(f["en"])}</sub>', ""]
     out += ["<br>", "", pic("chart", alts["chart"]), "", "<br>", "", pic("rule", ""), "",
             '<sub><a href="https://kyuu.me">kyuu.me</a>　·　<a href="mailto:i@fand.dev">i@fand.dev</a>　■</sub>', ""]
     return "\n".join(out)
