@@ -45,7 +45,9 @@ SECTIONS = [
         dict(key="kyuu", name="KYUU", repo="kyuu", kicker="Exposure management",
              rubric="They also serve who only stand and wait.",
              url="https://github.com/Link2theWorld/kyuu", site="https://link2theworld.github.io/kyuu/",
-             zh="自托管 CTEM 平台", en="Self-hosted continuous threat exposure management"),
+             zh="自托管 CTEM 平台", en="Self-hosted continuous threat exposure management",
+             figure=dict(file="kyuu-panel-{theme}.webp",
+                         alt="KYUU dashboard, audit overview: priority findings and zero-trust scores, on demo data")),
         dict(key="mintyx", name="Mintyx", repo="mintyx", kicker="Proxy servers",
              rubric="A quiet roof in the cloud, without ever speaking to a terminal.",
              url="https://github.com/Link2theWorld/mintyx", site="https://link2theworld.github.io/mintyx/",
@@ -53,7 +55,10 @@ SECTIONS = [
         dict(key="myntra", name="Myntra", repo="Myntra", kicker="Privacy",
              rubric="Every packet through the veil, or none at all.",
              url="https://github.com/Link2theWorld/Myntra", site="https://link2theworld.github.io/Myntra/",
-             zh="防 IP 泄露的 NaiveProxy 客户端", en="Leak-proof NaiveProxy client for Windows & macOS"),
+             zh="防 IP 泄露的 NaiveProxy 客户端", en="Leak-proof NaiveProxy client for Windows & macOS",
+             figure=dict(file="myntra-panel.webp",
+                         alt="Myntra's panel for a server, drawn as a desktop: the visitors and lines windows "
+                             "open over the wallpaper, app icons and the Dock around them, on demo data")),
     ]),
     ("sound", "Sound", "声音", [
         dict(key="mintaria", name="Mintaria", repo="Mintaria", kicker="Voice conversion", rubric=None,
@@ -61,14 +66,17 @@ SECTIONS = [
              zh="本地实时 AI 变声", en="Real-time AI voice changer for Windows & macOS"),
         dict(key="melorb", name="Melorb", repo=None, kicker="Audio routing", rubric=None,
              url="https://melorb.mintryu.com/", site=None,
-             zh="音频路由、混音与效果工作站", en="Audio routing, mixing and effects for Windows & macOS"),
+             zh="音频路由、混音与效果工作站", en="Audio routing, mixing and effects for Windows & macOS",
+             figure=dict(file="melorb-panel.webp",
+                         alt="Melorb mix view: what the stream hears and what you hear as two bubbles, "
+                             "with each source placed in one, both or neither")),
     ]),
     ("vision", "Vision", "影像", [
         dict(key="minteus", name="Minteus", repo="Minteus", kicker="Face swap", rubric=None,
              url="https://github.com/Link2theWorld/Minteus", site="https://bl.mintryu.com/",
              zh="实时 AI 换脸软件", en="Real-time AI face swap for Windows, with a virtual camera",
              # made by scripts/compare.py from the before/after demo on the site
-             figure=dict(src="assets/minteus-compare.webp",
+             figure=dict(file="minteus-compare.webp",
                          alt="Minteus demo: a divider sweeps across one clip, the camera feed on its left "
                              "and the face-swapped feed on its right, labelled AI-generated",
                          zh="演示人物来自 Pexels 素材，换上的人物形象由 AI 生成",
@@ -349,10 +357,14 @@ def readme(alts):
             link = f'　·　<a href="{p["site"]}">Site ↗</a>' if p["site"] else ""
             out += [f'<a href="{p["url"]}">{pic(p["key"], alts[p["key"]])}</a>', "",
                     f'{p["zh"]}　<sub>{html.escape(p["en"])}{link}</sub>', ""]
-            if f := p.get("figure"):
-                out += [f'<a href="{p["site"] or p["url"]}"><img src="{f["src"]}" width="{WIDE}" '
-                        f'alt="{html.escape(f["alt"])}"></a>', "",
-                        f'<sub>{f["zh"]}　·　{html.escape(f["en"])}</sub>', ""]
+            if f := p.get("figure"):  # screenshots from scripts/shots.py, the demo from scripts/compare.py
+                img = f'<img src="assets/{f["file"].format(theme="light")}" width="{WIDE}" alt="{html.escape(f["alt"])}">'
+                if "{theme}" in f["file"]:
+                    img = (f'<picture><source media="(prefers-color-scheme: dark)" '
+                           f'srcset="assets/{f["file"].format(theme="dark")}">{img}</picture>')
+                out += [f'<a href="{p["site"] or p["url"]}">{img}</a>', ""]
+                if f.get("zh"):
+                    out += [f'<sub>{f["zh"]}　·　{html.escape(f["en"])}</sub>', ""]
     out += ["<br>", "", pic("chart", alts["chart"]), "", "<br>", "", pic("rule", ""), "",
             '<sub><a href="https://kyuu.me">kyuu.me</a>　·　<a href="mailto:i@fand.dev">i@fand.dev</a>　■</sub>', ""]
     return "\n".join(out)

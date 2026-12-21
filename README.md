@@ -10,6 +10,8 @@
 
 自托管 CTEM 平台　<sub>Self-hosted continuous threat exposure management　·　<a href="https://link2theworld.github.io/kyuu/">Site ↗</a></sub>
 
+<a href="https://link2theworld.github.io/kyuu/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/kyuu-panel-dark.webp"><img src="assets/kyuu-panel-light.webp" width="840" alt="KYUU dashboard, audit overview: priority findings and zero-trust scores, on demo data"></picture></a>
+
 <a href="https://github.com/Link2theWorld/mintyx"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/mintyx-dark.svg"><img alt="Mintyx — Proxy servers. A quiet roof in the cloud, without ever speaking to a terminal." src="assets/mintyx-light.svg"></picture></a>
 
 VPS 运维面板　<sub>Self-hosted Xray &amp; NaiveProxy panel, one-click deploy　·　<a href="https://link2theworld.github.io/mintyx/">Site ↗</a></sub>
@@ -17,6 +19,8 @@ VPS 运维面板　<sub>Self-hosted Xray &amp; NaiveProxy panel, one-click deplo
 <a href="https://github.com/Link2theWorld/Myntra"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/myntra-dark.svg"><img alt="Myntra — Privacy. Every packet through the veil, or none at all." src="assets/myntra-light.svg"></picture></a>
 
 防 IP 泄露的 NaiveProxy 客户端　<sub>Leak-proof NaiveProxy client for Windows &amp; macOS　·　<a href="https://link2theworld.github.io/Myntra/">Site ↗</a></sub>
+
+<a href="https://link2theworld.github.io/Myntra/"><img src="assets/myntra-panel.webp" width="840" alt="Myntra&#x27;s panel for a server, drawn as a desktop: the visitors and lines windows open over the wallpaper, app icons and the Dock around them, on demo data"></a>
 
 <br>
 
@@ -29,6 +33,8 @@ VPS 运维面板　<sub>Self-hosted Xray &amp; NaiveProxy panel, one-click deplo
 <a href="https://melorb.mintryu.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/melorb-dark.svg"><img alt="Melorb — Audio routing" src="assets/melorb-light.svg"></picture></a>
 
 音频路由、混音与效果工作站　<sub>Audio routing, mixing and effects for Windows &amp; macOS</sub>
+
+<a href="https://melorb.mintryu.com/"><img src="assets/melorb-panel.webp" width="840" alt="Melorb mix view: what the stream hears and what you hear as two bubbles, with each source placed in one, both or neither"></a>
 
 <br>
 
