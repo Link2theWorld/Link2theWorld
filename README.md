@@ -28,11 +28,11 @@ VPS 运维面板　<sub>Self-hosted Xray &amp; NaiveProxy panel, one-click deplo
 
 <a href="https://melorb.mintryu.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/melorb-dark.svg"><img alt="Melorb — Audio routing" src="assets/melorb-light.svg"></picture></a>
 
-音频路由、混音与效果工作站　<sub>Audio routing, mixing and effects for Windows</sub>
+音频路由、混音与效果工作站　<sub>Audio routing, mixing and effects for Windows &amp; macOS</sub>
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chart-dark.svg"><img alt="Hockey stick: 874 GitHub contributions in the past year, 543 of them in the latest week; stars Mintyx 57, Mintaria 47, Myntra 12, KYUU 2" src="assets/chart-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chart-dark.svg"><img alt="Hockey stick: 1,666 GitHub contributions in the past twelve months, 1,486 of them in December to the 20th; stars Myntra 102, Mintaria 72, Mintyx 60, KYUU 3" src="assets/chart-light.svg"></picture>
 
 <br>
 

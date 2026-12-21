@@ -61,7 +61,7 @@ SECTIONS = [
              zh="本地实时 AI 变声", en="Real-time AI voice changer for Windows & macOS"),
         dict(key="melorb", name="Melorb", repo=None, kicker="Audio routing", rubric=None,
              url="https://melorb.mintryu.com/", site=None,
-             zh="音频路由、混音与效果工作站", en="Audio routing, mixing and effects for Windows"),
+             zh="音频路由、混音与效果工作站", en="Audio routing, mixing and effects for Windows & macOS"),
     ]),
 ]
 PROJECTS = [p for _, _, _, items in SECTIONS for p in items]
@@ -242,15 +242,15 @@ def chart(t, data):
          SANS_SEMI.text("Hockey stick", 22, 0, 42, t["ink"]),
          SANS.text("Link2theWorld on GitHub", 16, 0, 66, t["ink2"])]
 
-    # ---- panel A: contributions per week
-    weeks = [(dt.date.fromisoformat(d), n) for d, n in data["weeks"]]
+    # ---- panel A: contributions per month, the last twelve calendar months
+    months = [(dt.date.fromisoformat(m + "-01"), n) for m, n in data["months"]]
     asof = dt.date.fromisoformat(data["asof"])
     left, right, top, base = 0, 520, 132, 356
-    ymax, step = nice_max(max(n for _, n in weeks))
-    slot = (right - left) / len(weeks)
-    bar_w = slot * 0.72
+    ymax, step = nice_max(max(n for _, n in months))
+    slot = (right - left) / len(months)
+    bar_w = slot * 0.62
     ypos = lambda v: base - v / ymax * (base - top)
-    b.append(SANS_MED.text("Contributions per week", 14, left, 102, t["ink"]))
+    b.append(SANS_MED.text("Contributions per month", 14, left, 102, t["ink"]))
     v = 0
     while v <= ymax:
         y = ypos(v)
@@ -259,41 +259,34 @@ def chart(t, data):
         b.append(SANS.text(f"{v:,.0f}", 12, left, y - 5, t["ink2"]))
         v += step
     xcenter = lambda i: left + slot * (i + 0.5)
-    for i, (_, n) in enumerate(weeks):
+    for i, (_, n) in enumerate(months):
         if n:
             h = base - ypos(n)
             b.append(rect(xcenter(i) - bar_w / 2, base - h, bar_w, h, t["blue"],
-                          f' class="v" style="animation-delay:{i * 0.012:.2f}s"'))
+                          f' class="v" style="animation-delay:{i * 0.05:.2f}s"'))
     b.append(line(left, base + 0.5, right, base + 0.5, t["ink"], 1.2))
-    # month ticks, labels centred in each month
-    start, end = weeks[0][0], weeks[-1][0] + dt.timedelta(days=7)
-    xdate = lambda d: left + (d - start).days / 7 * slot
-    m = dt.date(start.year, start.month, 1)
-    while m < end:
-        nxt = dt.date(m.year + m.month // 12, m.month % 12 + 1, 1)
-        x0, x1 = max(xdate(m), left), min(xdate(nxt), right)
-        if m >= start:
-            b.append(line(x0, base, x0, base + 5, t["ink"], 1))
-        if x1 - x0 > 16:
-            b.append(SANS.text(f"{m:%b}", 12, (x0 + x1) / 2, base + 19, t["ink2"], anchor="middle"))
-            if m.month == 1 or (x0 == left and m.month == 12):
-                b.append(SANS.text(str(m.year), 12, (x0 + x1) / 2, base + 34, t["ink2"], anchor="middle"))
-        m = nxt
-    # launch annotations: latest first, stacked downward, each left of its leader line
+    for i, (m, _) in enumerate(months):
+        b.append(SANS.text(f"{m:%b}", 12, xcenter(i), base + 19, t["ink2"], anchor="middle"))
+        if m.month == 1 or i == 0:
+            b.append(SANS.text(str(m.year), 12, xcenter(i), base + 34, t["ink2"], anchor="middle"))
+    # launch annotations, latest first, stacked downward. Over a short bar the label sits above it,
+    # left of a leader line down to the bar; beside a bar too tall for that, it sits to its left.
     launches = sorted(((dt.date.fromisoformat(data["repos"][p["repo"]]["created"]), p["name"])
                       for p in PROJECTS if p["repo"]), reverse=True)
-    row = top + 8
+    first = months[0][0]
+    row = top + 12
     for k, (d, name) in enumerate(launches):
-        i = min(max((d - start).days // 7, 0), len(weeks) - 1)
-        x, bar_top = xcenter(i), ypos(weeks[i][1])
-        y = min(row, bar_top - 8)
-        row = y + 20
-        label_x = x - 6
+        i = min(max((d.year - first.year) * 12 + d.month - first.month, 0), len(months) - 1)
+        x, bar_top = xcenter(i), ypos(months[i][1])
+        above = bar_top - 8 >= row
+        y = row
+        row = y + 19
+        label_x = x - 5 if above else x - bar_w / 2 - 7
         date = f"  {ordinal(d)}"
         dw = SANS.width(date, 12)
         g = [SANS.text(date, 12, label_x, y, t["ink2"], anchor="end"),
              SANS_MED.text(name, 12, label_x - dw, y, t["ink"], anchor="end")]
-        if bar_top - 3 - (y - 4) > 6:
+        if above:
             g.append(line(x, y - 4, x, bar_top - 3, t["ink2"], 0.8))
         b.append(f'<g class="f" style="animation-delay:{0.9 + k * 0.12:.2f}s">{"".join(g)}</g>')
 
@@ -315,12 +308,12 @@ def chart(t, data):
     b.append(line(bx - 0.5, top, bx - 0.5, base, t["ink"], 1.2))
 
     # ---- footnotes
-    b += [SANS.text(f"Labels mark when each repository was created. Latest week to {ordinal(asof)} {asof.year}",
+    b += [SANS.text(f"Labels mark when each repository was created. Latest month to {ordinal(asof)} {asof.year}",
                     12, 0, 412, t["ink2"]),
           SANS.text("Source: GitHub", 12, 0, 430, t["ink2"])]
-    total = sum(n for _, n in weeks)
-    title = (f"Hockey stick: {total} GitHub contributions in the past year, {weeks[-1][1]} of them "
-             f"in the latest week; stars " + ", ".join(f"{name} {n}" for n, name in stars))
+    total = sum(n for _, n in months)
+    title = (f"Hockey stick: {total:,} GitHub contributions in the past twelve months, {months[-1][1]:,} of them "
+             f"in {asof:%B} to the {ordinal(asof).split()[1]}; stars " + ", ".join(f"{name} {n}" for n, name in stars))
     return svg(WIDE, 438, title, b, ANIM)
 
 
@@ -357,14 +350,20 @@ def fetch():
     q = ("query($u:String!){user(login:$u){contributionsCollection{contributionCalendar"
          "{weeks{contributionDays{date contributionCount}}}}}}")
     cal = json.loads(subprocess.check_output(["gh", "api", "graphql", "-f", f"query={q}", "-f", f"u={USER}"]))
-    weeks = cal["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+    days = [d for w in cal["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+            for d in w["contributionDays"]]
+    asof = dt.date.fromisoformat(days[-1]["date"])
+    keys = [f"{asof.year - (asof.month <= k):04d}-{(asof.month - 1 - k) % 12 + 1:02d}" for k in range(11, -1, -1)]
+    months = {k: 0 for k in keys}
+    for d in days:
+        if d["date"][:7] in months:
+            months[d["date"][:7]] += d["contributionCount"]
     repos = json.loads(subprocess.check_output(
         ["gh", "repo", "list", USER, "--limit", "300", "--json", "name,stargazerCount,createdAt"]))
     by_name = {r["name"]: r for r in repos}
     data = {
-        "asof": weeks[-1]["contributionDays"][-1]["date"],
-        "weeks": [[w["contributionDays"][0]["date"], sum(d["contributionCount"] for d in w["contributionDays"])]
-                  for w in weeks],
+        "asof": asof.isoformat(),
+        "months": [[k, n] for k, n in months.items()],
         "repos": {p["repo"]: {"stars": by_name[p["repo"]]["stargazerCount"],
                               "created": by_name[p["repo"]]["createdAt"][:10]}
                   for p in PROJECTS if p["repo"]},
