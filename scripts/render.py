@@ -55,7 +55,7 @@ SECTIONS = [
         dict(key="myntra", name="Myntra", repo="Myntra", kicker="Privacy",
              rubric="Every packet through the veil, or none at all.",
              url="https://github.com/Link2theWorld/Myntra", site="https://link2theworld.github.io/Myntra/",
-             zh="防 IP 泄露的 NaiveProxy 客户端", en="Leak-proof NaiveProxy client for Windows & macOS",
+             zh="防 IP 泄露的桌面代理客户端，自带服务器管理", en="Leak-proof proxy client for Windows & macOS, with server management built in",
              figure=dict(file="myntra-panel.webp",
                          alt="Myntra's panel for a server, drawn as a desktop: the visitors and lines windows "
                              "open over the wallpaper, app icons and the Dock around them, on demo data")),

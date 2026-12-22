@@ -18,7 +18,7 @@ VPS 运维面板　<sub>Self-hosted Xray &amp; NaiveProxy panel, one-click deplo
 
 <a href="https://github.com/Link2theWorld/Myntra"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/myntra-dark.svg"><img alt="Myntra — Privacy. Every packet through the veil, or none at all." src="assets/myntra-light.svg"></picture></a>
 
-防 IP 泄露的 NaiveProxy 客户端　<sub>Leak-proof NaiveProxy client for Windows &amp; macOS　·　<a href="https://link2theworld.github.io/Myntra/">Site ↗</a></sub>
+防 IP 泄露的桌面代理客户端，自带服务器管理　<sub>Leak-proof proxy client for Windows &amp; macOS, with server management built in　·　<a href="https://link2theworld.github.io/Myntra/">Site ↗</a></sub>
 
 <a href="https://link2theworld.github.io/Myntra/"><img src="assets/myntra-panel.webp" width="840" alt="Myntra&#x27;s panel for a server, drawn as a desktop: the visitors and lines windows open over the wallpaper, app icons and the Dock around them, on demo data"></a>
 
