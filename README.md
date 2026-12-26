@@ -10,7 +10,7 @@
 
 自托管 CTEM 平台　<sub>Self-hosted continuous threat exposure management　·　<a href="https://link2theworld.github.io/kyuu/">Site ↗</a></sub>
 
-<a href="https://link2theworld.github.io/kyuu/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/kyuu-panel-dark.webp"><img src="assets/kyuu-panel-light.webp" width="840" alt="KYUU dashboard, audit overview: priority findings and zero-trust scores, on demo data"></picture></a>
+<a href="https://link2theworld.github.io/kyuu/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/kyuu-panel-dark.webp"><img src="assets/kyuu-panel-light.webp" width="840" alt="KYUU web console, overview: an intrusion with its attack path, the security score, alerts by urgency and the server list, on demo data"></picture></a>
 
 <a href="https://github.com/Link2theWorld/mintyx"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/mintyx-dark.svg"><img alt="Mintyx — Proxy servers. A quiet roof in the cloud, without ever speaking to a terminal." src="assets/mintyx-light.svg"></picture></a>
 
@@ -50,7 +50,7 @@ VPS 运维面板　<sub>Self-hosted Xray &amp; NaiveProxy panel, one-click deplo
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chart-dark.svg"><img alt="Hockey stick: 1,667 GitHub contributions in the past twelve months, 1,487 of them in December to the 20th; stars Myntra 103, Mintaria 72, Mintyx 60, Minteus 3, KYUU 3" src="assets/chart-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chart-dark.svg"><img alt="Hockey stick: 1,927 GitHub contributions in the past twelve months, 1,785 of them in December to the 25th; stars Myntra 319, Mintaria 87, Mintyx 62, KYUU 13, Minteus 4" src="assets/chart-light.svg"></picture>
 
 <br>
 

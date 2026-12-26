@@ -47,7 +47,8 @@ SECTIONS = [
              url="https://github.com/Link2theWorld/kyuu", site="https://link2theworld.github.io/kyuu/",
              zh="自托管 CTEM 平台", en="Self-hosted continuous threat exposure management",
              figure=dict(file="kyuu-panel-{theme}.webp",
-                         alt="KYUU dashboard, audit overview: priority findings and zero-trust scores, on demo data")),
+                         alt="KYUU web console, overview: an intrusion with its attack path, the security score, "
+                             "alerts by urgency and the server list, on demo data")),
         dict(key="mintyx", name="Mintyx", repo="mintyx", kicker="Proxy servers",
              rubric="A quiet roof in the cloud, without ever speaking to a terminal.",
              url="https://github.com/Link2theWorld/mintyx", site="https://link2theworld.github.io/mintyx/",
